@@ -1,0 +1,208 @@
+/**
+ * TaskList CSS Styles
+ * Styling for the task list component and its subcomponents
+ */
+
+.task-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Task Statistics */
+.task-stats {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #495057;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.stat.active-stat {
+  color: #0d6efd;
+  background: #cfe2ff;
+}
+
+.stat.completed-stat {
+  color: #198754;
+  background: #d1e7dd;
+}
+
+/* Filter Buttons */
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  background: #f0f0f0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #495057;
+  min-height: 40px;
+}
+
+.filter-btn:hover {
+  background: #e9ecef;
+  border-color: #667eea;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Tasks Container */
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+}
+
+.empty-state p {
+  font-size: 1rem;
+  color: #6c757d;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Scrollbar Styling for Tasks List */
+.tasks::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tasks::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tasks::-webkit-scrollbar-thumb {
+  background: #e9ecef;
+  border-radius: 3px;
+}
+
+.tasks::-webkit-scrollbar-thumb:hover {
+  background: #adb5bd;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .task-list-container {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .task-stats {
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  .stat {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+
+  .filter-buttons {
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .tasks {
+    gap: 10px;
+    max-height: 400px;
+  }
+
+  .empty-state {
+    min-height: 150px;
+    padding: 20px;
+  }
+
+  .empty-state p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-list-container {
+    padding: 15px;
+  }
+
+  .task-stats {
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .stat {
+    font-size: 0.8rem;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-buttons {
+    gap: 6px;
+  }
+
+  .filter-btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    flex: 1;
+  }
+
+  .tasks {
+    gap: 8px;
+    max-height: 300px;
+  }
+
+  .empty-state {
+    min-height: 120px;
+    padding: 15px;
+  }
+
+  .empty-state p {
+    font-size: 0.9rem;
+  }
+}
